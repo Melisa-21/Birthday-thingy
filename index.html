@@ -247,6 +247,50 @@ footer {
   </div>
 </section>
 
+
+<section class="guestbook" id="guestbook">
+  <h2>Letters for Milisa 💌</h2>
+  <p class="subtitle">
+    Leave a little piece of love for her special day.
+  </p>
+
+  <form id="messageForm">
+    <input
+      type="text"
+      id="senderName"
+      maxlength="50"
+      placeholder="Your name (optional)"
+    >
+
+    <textarea
+      id="birthdayMessage"
+      maxlength="500"
+      minlength="2"
+      required
+      placeholder="Write something special for Milisa..."
+      rows="5"
+    ></textarea>
+
+    <label class="anonymous-option">
+      <input type="checkbox" id="anonymous">
+      Send anonymously 💜
+    </label>
+
+    <button type="submit" id="submitMessage">
+      Send your birthday wish 💌
+    </button>
+
+    <p id="formStatus" role="status"></p>
+  </form>
+
+  <div class="message-wall">
+    <h2>Birthday wishes from everyone 💜</h2>
+    <div id="messagesList">
+      <p>Loading lovely messages...</p>
+    </div>
+  </div>
+</section>
+
 <footer>
   Made with love, especially for Milisa 💜
 </footer>
@@ -292,3 +336,4 @@ setInterval(createHeart, 800);
 
 </body>
 </html>
+
