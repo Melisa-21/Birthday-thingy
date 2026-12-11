@@ -1,1 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Milisa 💜</title>
 
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  text-align: center;
+  color: #704080;
+  background: linear-gradient(140deg, #fce8ff, #e9d5ff, #fce7f3);
+  overflow-x: hidden;
+}
+
+header {
+  padding: 65px 15px 20px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 46px);
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #9869a7;
+  font-size: 16px;
+}
+
+main {
+  padding: 25px 15px 50px;
+}
+
+.envelope {
+  width: 190px;
+  height: 130px;
+  margin: 65px auto 25px;
+  background: #bd80dc;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px #8950a455;
+  transition: transform .3s;
+}
+
+.envelope:hover {
+  transform: translateY(-8px);
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 95px solid transparent;
+  border-right: 95px solid transparent;
+  border-top: 75px solid #e7bdf5;
+  transform-origin: top;
+  transition: transform .7s;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.envelope span {
+  position: absolute;
+  top: 62px;
+  left: 0;
+  width: 100%;
+  font-size: 35px;
+}
+
+.hint {
+  margin-bottom: 35px;
+  font-size: 14px;
+}
+
+.letter {
+  display: none;
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 30px 24px;
+  background: #fffaff;
+  border-radius: 18px;
+  line-height: 1.9;
+  box-shadow: 0 10px 30px #80509a33;
+  animation: appear .8s;
+}
+
+.letter h2 {
+  margin-bottom: 20px;
+}
+
+.letter p {
+  margin: 12px 0;
+}
+
+section {
+  padding: 35px 15px;
+}
+
+.memories {
+  max-width: 500px;
+  margin: auto;
+}
+
+.memory {
+  background: #ffffffa8;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 13px 0;
+  box-shadow: 0 5px 15px #80509a18;
+}
+
+button {
+  background: #a855c7;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 26px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #813aa1;
+}
+
+#surprise {
+  display: none;
+  max-width: 450px;
+  margin: 25px auto;
+  padding: 25px;
+  background: #fffaff;
+  border-radius: 18px;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 30px;
+  font-size: 14px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: float 7s linear forwards;
+  z-index: 5;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Happy Birthday, Milisa! 💜</h1>
+  <p class="subtitle">A little surprise, made just for you...</p>
+</header>
+
+<main>
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <span>💌</span>
+  </div>
+
+  <p class="hint">Click the envelope to open your surprise ✨</p>
+
+  <div class="letter" id="letter">
+    <h2>To My Special Friend 💜</h2>
+
+    <p>Happy Birthday, Milisa! 🎂</p>
+
+    <p>
+      Today is all about celebrating YOU!
+      I hope your day is filled with love,
+      laughter, happiness and beautiful memories.
+    </p>
+
+    <p>
+      May this new chapter bring you closer
+      to everything you've ever dreamed of.
+      May you continue to grow, shine and
+      become everything you wish to be.
+    </p>
+
+    <p>
+      You deserve all the beautiful things
+      life has to offer.
+    </p>
+
+    <p>With lots of love! 💕</p>
+  </div>
+
+</main>
+
+<section>
+  <h2>Little Moments & Memories 📸</h2>
+  <p class="subtitle">A collection of beautiful memories...</p>
+
+  <div class="memories">
+    <div class="memory">✨ Beautiful memories</div>
+    <div class="memory">💕 Special moments</div>
+    <div class="memory">🥹 Memories to keep forever</div>
+    <div class="memory">💜 More adventures to come</div>
+  </div>
+</section>
+
+<section>
+  <h2>One Last Surprise 🎁</h2>
+  <p class="subtitle">Because you deserve something special.</p>
+
+  <button onclick="showSurprise()">
+    Open your final surprise 💜
+  </button>
+
+  <div id="surprise">
+    <h2>You are so special! 🥹</h2>
+    <p>
+      Never forget how amazing you are.
+      Keep smiling, keep dreaming and never
+      stop believing in yourself.
+    </p>
+    <p>Happy Birthday once again, Milisa! 💜</p>
+  </div>
+</section>
+
+<footer>
+  Made with love, especially for Milisa 💜
+</footer>
+
+<script>
+function openLetter() {
+  document.getElementById("envelope").classList.add("open");
+
+  const letter = document.getElementById("letter");
+  letter.style.display = "block";
+
+  setTimeout(() => {
+    letter.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 300);
+}
+
+function showSurprise() {
+  const surprise = document.getElementById("surprise");
+  surprise.style.display = "block";
+  surprise.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💜";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 800);
+</script>
+
+</body>
+</html>
