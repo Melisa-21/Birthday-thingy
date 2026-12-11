@@ -391,6 +391,111 @@ function createHeart() {
 }
 
 setInterval(createHeart, 800);
+
+
+// Connect to Milisa's Supabase database
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// Submit a birthday message
+const messageForm = document.getElementById("messageForm");
+
+messageForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const nameInput = document.getElementById("senderName");
+  const messageInput = document.getElementById("birthdayMessage");
+  const anonymous = document.getElementById("anonymous").checked;
+  const status = document.getElementById("formStatus");
+  const submitButton = document.getElementById("submitMessage");
+
+  const senderName = anonymous
+    ? "Anonymous"
+    : (nameInput.value.trim() || "Anonymous");
+
+  const message = messageInput.value.trim();
+
+  if (message.length < 2 || message.length > 500) {
+    status.textContent = "Please write a message between 2 and 500 characters.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  status.textContent = "Sending your birthday wish... 💜";
+
+  const { error } = await supabaseClient
+    .from("birthday_messages")
+    .insert([{
+      sender_name: senderName,
+      message: message
+    }]);
+
+  submitButton.disabled = false;
+
+  if (error) {
+    console.error(error);
+    status.textContent = "Something went wrong. Please try again.";
+    return;
+  }
+
+  status.textContent =
+    "Your birthday wish has been received! Thank you 💜";
+
+  messageForm.reset();
+});
+
+// Display approved birthday messages
+async function loadBirthdayMessages() {
+  const list = document.getElementById("messagesList");
+
+  const { data, error } = await supabaseClient
+    .from("birthday_messages")
+    .select("sender_name, message, created_at")
+    .eq("approved", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    list.textContent = "We couldn't load the messages. Please try again later.";
+    return;
+  }
+
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    list.textContent = "No messages yet. Be the first to leave some love! 💜";
+    return;
+  }
+
+  data.forEach(function(item) {
+    const card = document.createElement("div");
+    card.className = "message-card";
+
+    const name = document.createElement("strong");
+    name.textContent = item.sender_name || "Anonymous";
+
+    const message = document.createElement("p");
+    message.textContent = item.message;
+
+    const date = document.createElement("small");
+    date.textContent = new Date(item.created_at).toLocaleDateString();
+
+    card.append(name, message, date);
+    list.appendChild(card);
+  });
+}
+
+// Load messages when the page opens
+loadBirthdayMessages();
+
+// Refresh the wall every 15 seconds
+setInterval(loadBirthdayMessages, 15000);
+
 </script>
 
 </body>
