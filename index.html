@@ -428,12 +428,20 @@ messageForm.addEventListener("submit", async function(event) {
   submitButton.disabled = true;
   status.textContent = "Sending your birthday wish... 💜";
 
-  const { error } = await supabaseClient
-    .from("birthday_messages")
-    .insert([{
-      sender_name: senderName,
-      message: message
-    }]);
+  const { data: canSubmit, error: checkError } =
+  await supabaseClient.rpc("can_submit_birthday_message");
+
+if (checkError || !canSubmit) {
+  status.textContent = "Please wait 30 seconds before sending another message. 💜";
+  submitButton.disabled = false;
+  return;
+}
+
+const { error } = await supabaseClient
+  .from("birthday_messages")
+  .insert([
+    { sender_name: senderName, message: message }
+  ]);
 
   submitButton.disabled = false;
 
