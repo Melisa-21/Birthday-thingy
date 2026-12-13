@@ -228,11 +228,72 @@ footer {
 .message-card small {
   color: #9869a7;
 }
+.floating-memories {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
 
+.float-photo {
+  position: absolute;
+  width: 95px;
+  height: 115px;
+  object-fit: cover;
+  padding: 5px;
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px #0003;
+  animation: floatAround 5s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+.photo-one {
+  top: 15%;
+  left: 3%;
+  transform: rotate(-10deg);
+}
+
+.photo-two {
+  top: 35%;
+  right: 3%;
+  transform: rotate(9deg);
+  animation-delay: 1s;
+}
+
+.photo-three {
+  bottom: 15%;
+  left: 5%;
+  transform: rotate(7deg);
+  animation-delay: 2s;
+}
+
+.photo-four {
+  bottom: 20%;
+  right: 4%;
+  transform: rotate(-8deg);
+  animation-delay: 3s;
+}
+
+@keyframes floatAround {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -15px;
+  }
+}
 </style>
 </head>
 
 <body>
+  <div class="floating-memories">
+  <img src="images/Whatsapp Image 2026-12-12 at 20.16.19.jpeg" class="float-photo photo-one">
+  <img src="images/Whatsapp Image 2026-12-12 at 20.16.19 (1).jpeg" class="float-photo photo-two">
+  <img src="images/Whatsapp Image 2026-12-12 at 20.16.18 (1).jpeg" class="float-photo photo-three">
+  <img src="images/Whatsapp Image 2026-12-12 at 20.16.18.jpeg" class="float-photo photo-four">
+</div>
+  
 
 <header>
   <h1>Happy Birthday, Milisa! 💜</h1>
